@@ -3529,6 +3529,10 @@ async function cotizadorChaletsyPrecios(req, res) {
                         continue;
                     }
                 }
+
+                // PARA EFREN DEL FUTURO: Si llegaste a este punto, probablemente quieras validar por que si una cabaña tiene 
+                // restricción de noches minimas, aun así aparece en el cotizador. Esto es porque si hay una reserva adyacente, 
+                // se permite la reserva aunque no cumpla con las noches minimas.
                 const disponibilidadNochesMinimas = await BloqueoFechas.findOne({ date: fechaAjustada, habitacionId: chalet._id, type: 'restriccion' });
                 if (disponibilidadNochesMinimas) {
                     if (nNights < disponibilidadNochesMinimas.min) {
